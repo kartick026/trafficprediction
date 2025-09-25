@@ -1,79 +1,82 @@
-# 🚦 AI Traffic Management System - Next.js Frontend
+# 🚦 AI Traffic Management System - Complete Solution
 
-A beautiful, modern, and responsive Next.js web application for the AI Traffic Management System. This frontend provides an intuitive interface for demonstrating AI-powered traffic control technologies.
+A comprehensive AI-powered traffic management system with Next.js frontend and Python backend, featuring real-time traffic simulation, vehicle detection, and intelligent traffic control.
 
 ## ✨ Features
 
-### 🎨 **Modern Design**
-- **Responsive Layout**: Works perfectly on desktop, tablet, and mobile devices
+### 🎨 **Modern Frontend (Next.js)**
+- **Responsive Design**: Works perfectly on desktop, tablet, and mobile devices
 - **Beautiful UI**: Clean, modern design with smooth animations
 - **Interactive Components**: Engaging user experience with Framer Motion animations
-- **Professional Styling**: Tailwind CSS with custom gradients and effects
+- **Real-time Dashboard**: Live monitoring of traffic metrics and system status
+- **3D Visualization**: Interactive 3D traffic simulation viewer
 
 ### 🚀 **Core Functionality**
-- **Vehicle Detection**: Upload videos for real-time AI vehicle detection
-- **Traffic Simulation**: Launch SUMO simulation with AI-controlled traffic signals
-- **System Overview**: Complete technical specifications and performance metrics
-- **Real-time Status**: Live monitoring of all AI components
+- **Vehicle Detection**: AI-powered vehicle detection using YOLO
+- **Traffic Simulation**: SUMO-based traffic simulation with AI control
+- **Real-time Analytics**: Live traffic data processing and visualization
+- **System Monitoring**: Complete system status and performance metrics
+- **Data Export**: Export traffic analytics and system reports
 
 ### 🛠 **Technical Stack**
-- **Next.js 14**: Latest React framework with App Router
-- **TypeScript**: Type-safe development
-- **Tailwind CSS**: Utility-first CSS framework
-- **Framer Motion**: Smooth animations and transitions
-- **Lucide React**: Beautiful icons
-- **Responsive Design**: Mobile-first approach
+- **Frontend**: Next.js 14, TypeScript, Tailwind CSS, Framer Motion
+- **Backend**: Python, FastAPI, WebSocket, aiohttp
+- **AI/ML**: TensorFlow, PyTorch, YOLO, LSTM, Reinforcement Learning
+- **Simulation**: SUMO (Simulation of Urban Mobility)
+- **Data**: BDD100K dataset, PEMS traffic data
 
 ## 🚀 Quick Start
 
 ### Prerequisites
-- Node.js 18+ 
-- npm or yarn
+- Node.js 18+
+- Python 3.8+
+- SUMO (optional for full simulation)
 
 ### Installation
 
 1. **Clone the repository**
    ```bash
-   git clone <repository-url>
-   cd ai-traffic-management-frontend
+   git clone https://github.com/kartick026/trafficprediction.git
+   cd trafficprediction
    ```
 
-2. **Install dependencies**
+2. **Install Python dependencies**
+   ```bash
+   pip install -r requirements.txt
+   ```
+
+3. **Install Node.js dependencies**
    ```bash
    npm install
-   # or
-   yarn install
    ```
 
-3. **Run the development server**
+4. **Run the complete system**
    ```bash
-   npm run dev
-   # or
-   yarn dev
+   python launch_complete_system.py
    ```
 
-4. **Open your browser**
+5. **Open your browser**
    Navigate to [http://localhost:3000](http://localhost:3000)
 
-## 📱 Pages & Components
+## 📱 System Components
 
-### 🏠 **Home Page**
-- Hero section with animated elements
-- Feature highlights with performance metrics
-- System status overview
-- Call-to-action buttons
+### 🏠 **AI Dashboard**
+- Real-time traffic metrics
+- System status monitoring
+- Performance analytics
+- Quick action buttons
 
 ### 🚗 **Vehicle Detection**
-- Drag & drop video upload
+- Video upload and processing
+- AI-powered vehicle detection
+- Detection statistics and results
 - Real-time processing simulation
-- Detection results with statistics
-- Technical specifications
 
 ### 🌐 **Traffic Simulation**
-- System requirements checker
-- One-click simulation launch
+- SUMO traffic simulation
+- 3D traffic visualization
+- AI-controlled traffic signals
 - Performance metrics display
-- Expected results preview
 
 ### 📊 **System Overview**
 - Complete technical specifications
@@ -81,95 +84,76 @@ A beautiful, modern, and responsive Next.js web application for the AI Traffic M
 - Dataset information
 - Architecture details
 
-## 🎨 Design System
+## 🔧 Backend Services
 
-### **Color Palette**
-- **Primary**: Blue gradient (#3b82f6 to #2563eb)
-- **Secondary**: Gray scale (#f8fafc to #0f172a)
-- **Accent**: Green gradient (#22c55e to #16a34a)
-- **Background**: Gradient from slate to blue
+### **HTTP + WebSocket Server**
+- RESTful API endpoints
+- Real-time WebSocket connections
+- Traffic data streaming
+- Simulation control
 
-### **Typography**
-- **Font**: Inter (Google Fonts)
-- **Headings**: Bold, large sizes
-- **Body**: Regular weight, readable sizes
-- **Code**: JetBrains Mono
-
-### **Components**
-- **Cards**: Rounded corners, shadows, hover effects
-- **Buttons**: Gradient backgrounds, hover animations
-- **Status Indicators**: Color-coded with icons
-- **Metrics**: Large numbers with descriptions
-
-## 🔧 Customization
-
-### **Styling**
-All styles are in `app/globals.css` with Tailwind CSS classes. Custom components use the `@layer components` directive.
-
-### **Animations**
-Framer Motion is used for smooth page transitions and component animations. All animations are optimized for performance.
-
-### **Responsive Design**
-- **Mobile**: 320px - 768px
-- **Tablet**: 768px - 1024px  
-- **Desktop**: 1024px+
+### **AI Models**
+- **LSTM**: Traffic prediction
+- **YOLO**: Vehicle detection
+- **PPO**: Reinforcement learning for traffic control
+- **SUMO Integration**: Traffic simulation
 
 ## 📦 Project Structure
 
 ```
-app/
-├── components/          # Reusable React components
-│   ├── Header.tsx      # Navigation header
-│   ├── Hero.tsx        # Hero section
-│   ├── Features.tsx    # Features showcase
-│   ├── SystemStatus.tsx # System monitoring
-│   ├── VehicleDetection.tsx # Video processing
-│   ├── TrafficSimulation.tsx # SUMO launcher
-│   ├── SystemOverview.tsx # Technical specs
-│   └── Footer.tsx      # Footer section
-├── globals.css         # Global styles
-├── layout.tsx          # Root layout
-└── page.tsx            # Main page
+├── app/                    # Next.js frontend
+│   ├── components/         # React components
+│   ├── globals.css         # Global styles
+│   └── layout.tsx          # Root layout
+├── backend/                # Python backend
+│   ├── http_websocket_server.py
+│   ├── sumo_websocket_server.py
+│   └── requirements.txt
+├── src/                    # AI/ML source code
+│   ├── detection/          # Vehicle detection
+│   ├── prediction/         # Traffic prediction
+│   └── rl_control/         # Reinforcement learning
+├── data/                   # Datasets and simulation files
+│   ├── bdd100k/           # Vehicle detection dataset
+│   ├── pems/              # Traffic data
+│   └── sumo/              # SUMO simulation files
+└── models/                 # Trained AI models
 ```
 
 ## 🚀 Deployment
 
-### **Vercel (Recommended)**
-1. Push to GitHub
-2. Connect to Vercel
-3. Deploy automatically
+### **Local Development**
+```bash
+# Start backend
+python backend/http_websocket_server.py
 
-### **Netlify**
-1. Build the project: `npm run build`
-2. Deploy the `out` folder
-
-### **Docker**
-```dockerfile
-FROM node:18-alpine
-WORKDIR /app
-COPY package*.json ./
-RUN npm install
-COPY . .
-RUN npm run build
-EXPOSE 3000
-CMD ["npm", "start"]
+# Start frontend
+npm run dev
 ```
 
-## 🔗 Integration
+### **Production Deployment**
+```bash
+# Build frontend
+npm run build
 
-This frontend is designed to work with the Python backend:
+# Start production server
+npm start
+```
 
-- **Vehicle Detection**: Connects to YOLO processing API
-- **Traffic Simulation**: Launches SUMO via Python scripts
-- **System Status**: Monitors Python services
-- **Data Visualization**: Displays AI model results
+## 🔗 API Endpoints
+
+- `GET /status` - Server status
+- `GET /traffic-data` - Current traffic data
+- `POST /start-simulation` - Start traffic simulation
+- `POST /stop-simulation` - Stop traffic simulation
+- `GET /ws` - WebSocket connection
 
 ## 📊 Performance
 
-- **Lighthouse Score**: 95+ across all metrics
-- **Core Web Vitals**: Excellent
-- **Bundle Size**: Optimized with Next.js
-- **Loading Speed**: < 2s initial load
+- **Real-time Updates**: 500ms data refresh rate
+- **Scalable Architecture**: Microservices design
+- **High Performance**: Optimized for production use
+- **Cross-platform**: Works on Windows, macOS, Linux
 
 ## 🤝 Contributing
 
@@ -181,15 +165,19 @@ This frontend is designed to work with the Python backend:
 
 ## 📄 License
 
-This project is licensed under the MIT License - see the LICENSE file for details.
+This project is licensed under the MIT License.
 
 ## 🆘 Support
 
 For support and questions:
 - Create an issue on GitHub
-- Contact the development team
 - Check the documentation
+- Contact the development team
 
 ---
 
-**Built with ❤️ for Smart Cities**
+**Built with ❤️ for Smart Cities and AI Innovation**
+
+## 🔗 Repository
+
+[GitHub Repository](https://github.com/kartick026/trafficprediction.git)
