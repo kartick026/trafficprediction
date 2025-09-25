@@ -1,0 +1,64 @@
+{
+  "system": {
+    "name": "Traffic Prediction and Management System",
+    "version": "1.0.0",
+    "log_level": "INFO",
+    "output_dir": "output",
+    "models_dir": "models",
+    "data_dir": "data"
+  },
+  "lstm_config": {
+    "enabled": true,
+    "model_path": "models/lstm_traffic_model.h5",
+    "sequence_length": 12,
+    "prediction_horizon": 3,
+    "hidden_units": 64,
+    "dropout_rate": 0.2,
+    "learning_rate": 0.001,
+    "batch_size": 32,
+    "epochs": 100,
+    "validation_split": 0.2
+  },
+  "yolo_config": {
+    "enabled": true,
+    "model_path": "models/yolo_vehicle_model.pt",
+    "confidence_threshold": 0.5,
+    "iou_threshold": 0.45,
+    "device": "auto",
+    "img_size": 640,
+    "batch_size": 16,
+    "epochs": 100
+  },
+  "ppo_config": {
+    "enabled": true,
+    "model_path": "models/ppo_traffic_controller.zip",
+    "net_file": "YOUR_NET_FILE.net.xml",
+    "route_file": "YOUR_ROUTE_FILE.rou.xml",
+    "config_file": "sumo_config.sumocfg",
+    "learning_rate": 3e-4,
+    "n_steps": 2048,
+    "batch_size": 64,
+    "n_epochs": 10,
+    "gamma": 0.99,
+    "gae_lambda": 0.95,
+    "clip_range": 0.2,
+    "ent_coef": 0.0,
+    "vf_coef": 0.5,
+    "total_timesteps": 100000,
+    "eval_freq": 10000
+  },
+  "data_paths": {
+    "pems_data": "data/pems/PEMSBAY_2022.npy",
+    "pems_adj": "data/pems/adj_mx_bay.pkl",
+    "bdd100k_images": "data/bdd100k/images",
+    "bdd100k_labels": "data/bdd100k/labels",
+    "bdd100k_yaml": "config/bdd100k.yaml"
+  },
+  "simulation": {
+    "simulation_time": 3600,
+    "step_size": 1.0,
+    "yellow_time": 3,
+    "min_green_time": 10,
+    "max_green_time": 60
+  }
+}
